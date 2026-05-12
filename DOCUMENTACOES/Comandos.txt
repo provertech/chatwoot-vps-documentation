@@ -1,0 +1,6 @@
+docker exec -e PGPASSWORD='n8n_super_segura_2024' -it n8n-production-postgres-1 \
+  psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "
+    DROP DATABASE IF EXISTS proverchat_dev;
+    CREATE USER chatwoot WITH PASSWORD 'Pr@v3rchat';
+    CREATE DATABASE chatwoot_production OWNER chatwoot ENCODING 'UTF8' TEMPLATE template0;
+  "
